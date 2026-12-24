@@ -79,32 +79,21 @@ const projects = [
     fit: 'cover',
   },
   {
-    // Physics lab report: no detail page; the tile opens the PDF in a new tab.
     title: 'The Polarization of Light',
+    slug: 'polarization-of-light',
     category: 'physics',
-    course: 'PHYS 375 lab report · Fall 2026',
+    course: 'PHYS375 · Experimental Physics III · Formal lab report',
     description:
-      'Formal report from Experimental Physics III. Using a diode laser, a motorized polarizer and a photodiode, I calibrated the polarizer against the physics itself, measured how linearly polarized the laser is, the optical rotation of corn syrup, and the Brewster angle of glass.',
-    results: [
-      'Motorized polarizer calibrated to 10,175 ± 10 steps per rotation',
-      'Laser 98.8% linearly polarized',
-      'Corn syrup rotation 13.1 ± 0.3° per vial',
-      'Glass refractive index n = 1.66 ± 0.08 from a Fresnel fit (Brewster angle 59.0 ± 1.3°)',
-    ],
-    shows:
-      'Calibrating an instrument against the physics instead of trusting its nominal specs, fitting a model with an uncertainty analysis, and reporting where the data disagreed with the expected result.',
-    href: '/reports/phys375-polarization-of-light.pdf',
-    linkLabel: 'Read the report (PDF)',
-    image: '/media/reports/phys375-polarization-of-light.webp',
-    alt: 'First page of the lab report “The Polarization of Light”, showing the title and abstract',
+      'Calibrated a motorized polarizer against Malus’s law, then measured how linearly polarized a diode laser is, the optical rotation of corn syrup, and the Brewster angle of glass.',
+    outcome: 'Glass index n = 1.66 ± 0.08 from a Fresnel fit',
+    image: '/media/polarization/brewster-setup.webp',
+    alt: 'Schematic of the Brewster-angle setup: a diode laser and polarizer send p-polarized light onto a glass plate on a rotation stage, which reflects it to a photodiode',
     fit: 'contain',
   },
 ];
 
 // Category of each tile drives its tag, accent colour and legend entry.
 const categories = { engineering: 'Engineering', physics: 'Physics' } as const;
-// `base` from astro.config (currently '/'), so asset links survive a base change.
-const withBase = (path: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + path;
 
 const skills = [
   { title: 'Simulation & Numerical Methods', items: ['Firedrake & PETSc (FEM)', 'Fluid-structure interaction', 'Gmsh · VisIt · EES', 'Krylov methods / GMRES / AMG'] },
@@ -120,7 +109,7 @@ const languages = [
   { name: 'German', level: 'Intermediate · B1, Goethe-Institut' },
 ];
 
-const completed = ['Multivariable Calculus', 'Linear Algebra', 'Diff Eq I–II (Honors)', 'Mechanics I–II', 'Dynamics', 'Thermodynamics', 'Intro to CAD', 'Computational Fundamentals', 'Electronics & Instrumentation I', 'Statistical Methods', 'E&M I–II', 'Modern Physics', 'Quantum Physics I–II', 'Classical Mechanics', 'Experimental Physics I', 'Experimental Physics III', 'Technical Writing'];
+const completed = ['Multivariable Calculus', 'Linear Algebra', 'Diff Eq I–II (Honors)', 'Mechanics I–II', 'Dynamics', 'Thermodynamics', 'Intro to CAD', 'Computational Fundamentals', 'Electronics & Instrumentation I', 'Statistical Methods', 'E&M I–II', 'Modern Physics', 'Quantum Physics I–II', 'Classical Mechanics', 'Experimental Physics I–III', 'Technical Writing'];
 const inProgress = ['Fluid Mechanics', 'Intro to Materials Engineering', 'Electronics & Instrumentation II', 'Vibration, Controls & Optimization I', 'Product Engineering & Manufacturing', 'Technology & Consequences (Engineering Ethics)'];
 
 const awards = [
@@ -344,32 +333,15 @@ const awards = [
       </ul>
       <div class="project-grid" data-reveal-group>
         {projects.map((p) => (
-          <a
-            href={p.href ? withBase(p.href) : `/projects/${p.slug}`}
-            class:list={['project-tile', `cat--${p.category}`, { 'project-tile--wide': p.results }]}
-            {...(p.href ? { target: '_blank', rel: 'noopener' } : {})}
-          >
+          <a href={`/projects/${p.slug}`} class={`project-tile cat--${p.category}`}>
             <div class:list={['project-tile__media', { 'project-tile__media--contain': p.fit === 'contain' }]}>
-              <img src={withBase(p.image)} alt={p.alt} width={p.results ? 900 : 800} height={p.results ? 1165 : 600} loading="lazy" decoding="async" />
+              <img src={p.image} alt={p.alt} width="800" height="600" loading="lazy" decoding="async" />
             </div>
-            <div class="project-tile__body">
-              <p class="project-tile__course"><span class="cat-tag">{categories[p.category]}</span> {p.course}</p>
-              <h3>{p.title}</h3>
-              <p>{p.description}</p>
-              {p.results ? (
-                <>
-                  <ul class="chips project-tile__results" aria-label="Results">
-                    {p.results.map((r) => <li><span class="chip">{r}</span></li>)}
-                  </ul>
-                  <p class="project-tile__shows"><strong>What it shows:</strong> {p.shows}</p>
-                </>
-              ) : (
-                <p class="project-tile__result">Result: {p.outcome}</p>
-              )}
-              <span class="project-tile__link">
-                {p.linkLabel ?? 'Project details'} <span aria-hidden="true">{p.href ? '↗' : '→'}</span>
-              </span>
-            </div>
+            <p class="project-tile__course"><span class="cat-tag">{categories[p.category]}</span> {p.course}</p>
+            <h3>{p.title}</h3>
+            <p>{p.description}</p>
+            <p class="project-tile__result">Result: {p.outcome}</p>
+            <span class="project-tile__link">Project details →</span>
           </a>
         ))}
       </div>

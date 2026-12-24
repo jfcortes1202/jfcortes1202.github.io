@@ -767,32 +767,24 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
 .project-tile[class*="cat--"] { border-top: 3px solid var(--cat); }
 .project-tile[class*="cat--"]:hover,
 .project-tile[class*="cat--"]:focus-visible { border-color: var(--cat); box-shadow: var(--shadow-card), 0 0 0 1px var(--cat-soft); }
-.project-tile__body { display: flex; flex-direction: column; flex: 1; }
 .project-tile[class*="cat--"] .project-tile__result,
 .project-tile[class*="cat--"] .project-tile__link { color: var(--cat); }
-.project-tile[class*="cat--"] .chip { color: var(--cat); background: var(--cat-soft); }
-.project-tile__results { margin: var(--space-4) 0; }
-.project-tile p.project-tile__shows { flex: 0; margin-bottom: var(--space-4); }
-.project-tile__shows strong { color: var(--text-primary); font-weight: 600; }
 .more-cad.cat--engineering { border-left: 3px solid var(--cat); }
 .more-cad.cat--engineering:hover { border-color: var(--cat); }
 
-/* Wide tile: fills the grid's last row (7 tiles in 3 or 2 columns), media beside the text. */
-.project-tile--wide { grid-column: 1 / -1; }
-@media (min-width: 769px) {
-  .project-tile--wide {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    column-gap: var(--space-8);
+/* A lone tile in the grid's last row sits centred instead of hanging off the left edge
+   (7 tiles: 3 + 3 + 1 at three columns, 2 + 2 + 2 + 1 at two). Same width as its siblings. */
+.project-grid > .project-tile:last-child:nth-child(3n + 1) { grid-column: 2; }
+@media (max-width: 900px) {
+  .project-grid > .project-tile:last-child:nth-child(3n + 1) { grid-column: auto; }
+  .project-grid > .project-tile:last-child:nth-child(2n + 1) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - var(--space-5)) / 2);
   }
-  .project-tile--wide .project-tile__media {
-    aspect-ratio: auto;
-    max-height: 30rem;
-    min-height: 100%;
-    margin: calc(-1 * var(--space-6)) 0 calc(-1 * var(--space-6)) calc(-1 * var(--space-6));
-    border-bottom: 0;
-    border-right: 1px solid var(--border);
-  }
+}
+@media (max-width: 560px) {
+  .project-grid > .project-tile:last-child:nth-child(2n + 1) { width: auto; justify-self: stretch; }
 }
 
 /* ---------- Skills ---------- */

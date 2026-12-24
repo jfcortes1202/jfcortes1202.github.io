@@ -234,6 +234,9 @@ const OTV = `${M}/ENES100 - Over Terrain Vehicle Project`;
 const TRUSS = `${M}/ENES102 Truss Team Project`;
 const BEAM = `${M}/ENES220 - I-Beam Project`;
 const GEO = `${M}/ENES232 - Geothermal Heat Pump Project`;
+// PHYS375 lab report: Juan's raw copy if present, else the published PDF (same file).
+const POL_RAW = `${M}/PHYS375 - Polarization of Light/Cortés_Juan_Formal_Lab_Report_Exp5.pdf`;
+const POL_PDF = join(PUB, 'docs/polarization-of-light/lab-report.pdf');
 const CAD = `${M}/ENME272 - Introduction to Computer Aided Design`;
 const TEAM = `${CAD}/Team Project/Section 0301 - Team 5-20251210T035036Z-3-001`;
 const P = (s) => join(PUB, 'media', s);
@@ -299,6 +302,47 @@ const jobs = {
     const figs = [['cycle-summer', 'image5.jpg'], ['cycle-winter', 'image8.jpg'], ['ts-summer', 'image2.png'], ['ts-winter', 'image1.png']];
     for (const [name, file] of figs) await image(zipEntry(pptx, `ppt/media/${file}`), P(`geothermal/${name}.webp`), { canvas: [1200, 900], trim: true });
     await copyPdf(`${GEO}/Deliverables/Final Report - Team 4 ENES232.pdf`, join(PUB, 'docs/geothermal/final-report.pdf'));
+  },
+
+  /**
+   * PHYS375 formal lab report, "The Polarization of Light". Each figure is a raster image
+   * placed in the PDF; its page area is rendered at about the image's native resolution
+   * (rendering, not extracting, keeps the schematics' transparency) and set on a white 4:3 sheet. Fig. 1(b), the Brewster-angle schematic, is the project tile.
+   * Also renders every page for the in-page report viewer ('@report-polarization').
+   */
+  async polarization() {
+    if (existsSync(POL_RAW)) await copyPdf(POL_RAW, POL_PDF);
+    const doc = openPdf(POL_PDF);
+    const imagesOn = async (pageNo) => {
+      const page = doc.loadPage(pageNo - 1);
+      const [, , W, H] = page.getBounds();
+      const boxes = [];
+      page.run(new mupdf.Device({ fillImage(img, [a, , , d, e, f]) { boxes.push({ x0: e, y0: Math.min(f, f + d), x1: e + a, y1: Math.max(f, f + d), px: img.getWidth() / a }); } }), mupdf.Matrix.identity);
+      return Promise.all(boxes.map((b) => pdfRender(doc, pageNo, Math.min(b.px, 8), [b.x0 / W, b.y0 / H, b.x1 / W, b.y1 / H])));
+    };
+    const [p2, p3] = [await imagesOn(2), await imagesOn(3)];
+    const figs = [
+      ['transmission-setup', p2[0], [0, 0, 0.06, 0.25]], ['brewster-setup', p2[1], [0, 0, 0.13, 0.2]],
+      ['calibration-scan', p2[2]], ['two-polarizers', p2[3]], ['three-polarizers', p2[4]],
+      ['corn-syrup-scans', p3[0]], ['corn-syrup-fit', p3[1]], ['brewster-fit', p3[2]],
+    ];
+    // Blank a schematic's panel letter, (a) or (b): the site's captions name the panels.
+    const hide = async (png, [x0, y0, x1, y1]) => {
+      const { width: w, height: h } = await sharp(png).metadata();
+      const box = Buffer.from(`<svg width="${w}" height="${h}"><rect x="${x0 * w}" y="${y0 * h}" width="${(x1 - x0) * w}" height="${(y1 - y0) * h}" fill="#fff"/></svg>`);
+      return sharp(png).composite([{ input: box }]).png().toBuffer();
+    };
+    for (const [name, raw, label] of figs) await image(label ? await hide(raw, label) : raw, P(`polarization/${name}.webp`), { canvas: [1200, 900], trim: true, pad: 0.06 });
+    const list = [];
+    for (let i = 1; i <= doc.countPages(); i++) {
+      const png = await pdfRender(doc, i, 2.0);
+      const n = String(i).padStart(2, '0');
+      const key = await image(png, P(`reports/polarization/p${n}.webp`), { width: 1100, quality: 78 });
+      const thumb = await image(png, P(`reports/polarization/p${n}-thumb.webp`), { width: 120, quality: 70 });
+      list.push({ key, thumb, page: i });
+    }
+    manifest['@report-polarization'] = list;
+    await record(POL_PDF);
   },
 
   async truss() {
