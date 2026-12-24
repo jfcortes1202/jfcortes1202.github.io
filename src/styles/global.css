@@ -50,6 +50,12 @@
   --shadow-card: 0 8px 24px -12px rgba(15, 23, 42, 0.18);
   --paper: #FFFFFF;
 
+  /* Work categories (Physics & Engineering Work): existing palette, AA on surfaces */
+  --cat-engineering: var(--sky-700);  /* sky-600 on its tint is 4.49:1; sky-700 passes AA */
+  --cat-engineering-soft: rgba(37, 99, 235, 0.10);
+  --cat-physics: var(--accent-warm);
+  --cat-physics-soft: rgba(217, 119, 6, 0.12);
+
   --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
@@ -108,6 +114,10 @@
   --focus: var(--sky-400);
   --shadow-card: 0 12px 32px -16px rgba(0, 0, 0, 0.6);
   --paper: #F1F5F9;
+  --cat-engineering: var(--sky-400);
+  --cat-engineering-soft: rgba(96, 165, 250, 0.14);
+  --cat-physics: var(--amber-400);
+  --cat-physics-soft: rgba(251, 191, 36, 0.14);
   color-scheme: dark;
 }
 
@@ -132,6 +142,10 @@
     --focus: var(--sky-400);
     --shadow-card: 0 12px 32px -16px rgba(0, 0, 0, 0.6);
     --paper: #F1F5F9;
+    --cat-engineering: var(--sky-400);
+    --cat-engineering-soft: rgba(96, 165, 250, 0.14);
+    --cat-physics: var(--amber-400);
+    --cat-physics-soft: rgba(251, 191, 36, 0.14);
     color-scheme: dark;
   }
 }
@@ -723,6 +737,63 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
 .more-cad__body { font-size: var(--text-sm); color: var(--text-secondary); }
 .more-cad__link { font-size: var(--text-sm); font-weight: 600; color: var(--accent); white-space: nowrap; }
 @media (max-width: 768px) { .more-cad { grid-template-columns: 1fr; } }
+
+/* ---------- Work categories (Physics & Engineering Work) ---------- */
+/* A `cat--*` class sets --cat / --cat-soft; tags, accents and chips inside read them. */
+.cat--engineering { --cat: var(--cat-engineering); --cat-soft: var(--cat-engineering-soft); }
+.cat--physics     { --cat: var(--cat-physics);     --cat-soft: var(--cat-physics-soft); }
+.cat-word { color: var(--cat); }
+.section-intro--legend { margin-bottom: var(--space-4); }
+.cat-legend {
+  display: flex; gap: var(--space-2); flex-wrap: wrap;
+  list-style: none; padding: 0; margin: 0 0 var(--space-8);
+}
+.cat-legend li { margin: 0; }
+/* Text label always accompanies the colour (never colour alone). */
+.cat-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--cat);
+  background: var(--cat-soft);
+  border: 1px solid currentColor;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
+}
+.project-tile__course .cat-tag, .more-cad__title .cat-tag { margin-right: var(--space-2); vertical-align: 1px; }
+
+.project-tile[class*="cat--"] { border-top: 3px solid var(--cat); }
+.project-tile[class*="cat--"]:hover,
+.project-tile[class*="cat--"]:focus-visible { border-color: var(--cat); box-shadow: var(--shadow-card), 0 0 0 1px var(--cat-soft); }
+.project-tile__body { display: flex; flex-direction: column; flex: 1; }
+.project-tile[class*="cat--"] .project-tile__result,
+.project-tile[class*="cat--"] .project-tile__link { color: var(--cat); }
+.project-tile[class*="cat--"] .chip { color: var(--cat); background: var(--cat-soft); }
+.project-tile__results { margin: var(--space-4) 0; }
+.project-tile p.project-tile__shows { flex: 0; margin-bottom: var(--space-4); }
+.project-tile__shows strong { color: var(--text-primary); font-weight: 600; }
+.more-cad.cat--engineering { border-left: 3px solid var(--cat); }
+.more-cad.cat--engineering:hover { border-color: var(--cat); }
+
+/* Wide tile: fills the grid's last row (7 tiles in 3 or 2 columns), media beside the text. */
+.project-tile--wide { grid-column: 1 / -1; }
+@media (min-width: 769px) {
+  .project-tile--wide {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    column-gap: var(--space-8);
+  }
+  .project-tile--wide .project-tile__media {
+    aspect-ratio: auto;
+    max-height: 30rem;
+    min-height: 100%;
+    margin: calc(-1 * var(--space-6)) 0 calc(-1 * var(--space-6)) calc(-1 * var(--space-6));
+    border-bottom: 0;
+    border-right: 1px solid var(--border);
+  }
+}
 
 /* ---------- Skills ---------- */
 .skills-grid {
