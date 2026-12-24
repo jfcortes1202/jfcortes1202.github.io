@@ -82,11 +82,21 @@ const total = items.length;
     const prev = root.querySelector<HTMLButtonElement>('[data-prev]');
     const next = root.querySelector<HTMLButtonElement>('[data-next]');
     const thumbs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-goto]'));
+    const strip = root.querySelector<HTMLElement>('.carousel__thumbs');
     let current = 0;
 
     const go = (i: number) => {
       const n = Math.max(0, Math.min(slides.length - 1, i));
       track.scrollTo({ left: slides[n].offsetLeft - track.offsetLeft, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    };
+    // Keep the active thumbnail visible by scrolling only the thumbnail strip, sideways.
+    // (scrollIntoView would also scroll the window, jumping the page on every flip.)
+    const revealThumb = (t: HTMLElement) => {
+      if (!strip) return;
+      const item = t.closest('li') ?? t;
+      const left = item.offsetLeft - strip.offsetLeft, right = left + item.offsetWidth;
+      if (left < strip.scrollLeft) strip.scrollTo({ left });
+      else if (right > strip.scrollLeft + strip.clientWidth) strip.scrollTo({ left: right - strip.clientWidth });
     };
     const update = (n: number) => {
       if (n === current && out?.textContent) return;
@@ -96,7 +106,7 @@ const total = items.length;
       if (prev) prev.disabled = n === 0;
       if (next) next.disabled = n === slides.length - 1;
       thumbs.forEach((t, k) => {
-        if (k === n) { t.setAttribute('aria-current', 'true'); t.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+        if (k === n) { t.setAttribute('aria-current', 'true'); revealThumb(t); }
         else t.removeAttribute('aria-current');
       });
     };
