@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectHeader from '../../components/ProjectHeader.astro';
+import Carousel from '../../components/Carousel.astro';
+import ReportViewer from '../../components/ReportViewer.astro';
+
+// Figures from the report (tools/process-media.mjs → polarization). Captions restate the
+// report's own figure captions; schematics use components from the gwoptics ComponentLibrary.
+const figures = [
+  { src: '/media/polarization/transmission-setup.webp', caption: 'Transmission setup: laser, polarizers, corn-syrup vials, motorized polarizer and photodiode', alt: 'Schematic of the transmission setup: diode laser, polarizer P1, corn syrup vials, motorized polarizer Pm driven by a stepper motor, polarizer P2, and a photodiode read by a LabJack and PC' },
+  { src: '/media/polarization/brewster-setup.webp', caption: 'Brewster-angle setup (top view): p-polarized light reflects off a glass plate on a rotation stage', alt: 'Schematic of the Brewster-angle setup: a diode laser and polarizer send p-polarized light onto a glass plate on a rotation stage at angle of incidence theta, reflecting onto a photodiode' },
+  { src: '/media/polarization/calibration-scan.webp', caption: 'Calibration scan: 19.7 transmission periods instead of the 20 expected for 10 rotations', alt: 'Photodiode voltage versus motor step number over 100,000 steps, showing about twenty periodic peaks' },
+  { src: '/media/polarization/two-polarizers.webp', caption: 'Two polarizers: transmitted intensity vs. motorized-polarizer angle, P1 at 80° and 125°', alt: 'Two sinusoidal curves of transmitted voltage versus motorized polarizer angle; the curve for P1 at 125 degrees is lower and shifted' },
+  { src: '/media/polarization/three-polarizers.webp', caption: 'Motorized polarizer between crossed polarizers, with the expected maximum I₀/4 dashed', alt: 'Transmitted voltage versus angle repeating every 90 degrees, with peaks well below a dashed line marking the expected maximum' },
+  { src: '/media/polarization/corn-syrup-scans.webp', caption: 'Transmitted intensity for 0–4 vials of corn syrup', alt: 'Five overlapping sinusoidal curves of voltage versus motorized polarizer angle, one per number of corn syrup vials, each shifted in angle' },
+  { src: '/media/polarization/corn-syrup-fit.webp', caption: 'Angle of minimum transmission vs. number of vials, with a linear fit (13.1° per vial)', alt: 'Angle of minimum transmission rising linearly from about 233 to 286 degrees over zero to four vials, with a fitted line' },
+  { src: '/media/polarization/brewster-fit.webp', caption: 'Reflected intensity vs. angle of incidence with the Fresnel fit; fitted Brewster angle 59.0°', alt: 'Reflected intensity versus angle of incidence: data points near zero around 57 degrees rising steeply above 70 degrees, with a fitted curve and a dashed line at 59 degrees' },
+];
+---
+
+<BaseLayout title="The Polarization of Light" description="PHYS375 formal lab report: calibrating a motorized polarizer, measuring a laser's polarization, the optical rotation of corn syrup, and the Brewster angle of glass.">
+  <ProjectHeader
+    kicker="Lab report · Experimental Physics III"
+    title="The polarization of light"
+    lead="Calibrated a motorized polarizer against Malus’s law, then measured how linearly polarized a diode laser is, the optical rotation of corn syrup, and the Brewster angle of glass."
+    facts={[
+      { k: 'Course', v: 'PHYS375 · Experimental Physics III' },
+      { k: 'Type', v: 'Formal lab report (lab work with a partner)' },
+      { k: 'Equipment', v: 'Diode laser, motorized polarizer, photodiode, LabJack' },
+      { k: 'Result', v: 'n = 1.66 ± 0.08 (Brewster angle 59.0 ± 1.3°)' },
+    ]}
+  />
+
+  <section class="section">
+    <div class="container--media">
+      <Carousel id="polarization-figures" label="Polarization of light figures" slides={figures} thumbs />
+    </div>
+
+    <div class="container prose">
+      <div data-reveal>
+        <h2>Problem</h2>
+        <p>
+          Investigate how polarizers work and how the axis of polarization can be rotated, by
+          polarizers and by optically active media: compare transmitted intensity with Malus’s
+          law, determine how linearly polarized the laser is, measure the rotation produced by
+          corn syrup, and find the index of refraction of a glass plate from its Brewster angle.
+        </p>
+
+        <h2>Approach</h2>
+        <p>
+          A motorized polarizer read out through a LabJack nominally turns once per 10,000 steps.
+          Rather than trust that, I calibrated it against the physics: a single polarizer
+          transmits twice per rotation, so 100,000 steps should give exactly 20 transmission
+          periods. Counting the crossings of the halfway level gave 19.656 ± 0.018 periods,
+          so the calibration became 10,175 ± 10 steps per rotation, and an earlier scan showed
+          that it drifts over time.
+        </p>
+        <p>
+          The degree of polarization came from the maxima and minima of a calibration scan with
+          the background subtracted. For the corn syrup, I read the angle of minimum
+          transmission directly off the polarizer mount for 0 to 4 vials, which does not depend
+          on the motor calibration, and fit a line. For the Brewster angle, I fit the reflected
+          intensity at seven angles to the Fresnel reflectance, with the incident intensity, the
+          index and a small fraction of s-polarized light as free parameters, and estimated the
+          uncertainty by refitting with one point left out at a time.
+        </p>
+
+        <h2>Results</h2>
+        <ul>
+          <li>Motorized polarizer calibrated to 10,175 ± 10 steps per rotation</li>
+          <li>Laser 98.8% linearly polarized (a lower limit)</li>
+          <li>Corn syrup rotated the polarization by 13.1 ± 0.3° per vial and kept it linear</li>
+          <li>Fresnel fit: n = 1.66 ± 0.08 and a Brewster angle of 59.0 ± 1.3°, in agreement with the expected value for glass (1.5–1.7)</li>
+        </ul>
+
+        <h2>Where the data disagreed</h2>
+        <p>
+          Rotating the first polarizer by 45° should have halved the transmitted maximum and
+          shifted the curve by 45°; instead the maximum dropped by a factor of 0.811 and the curve
+          shifted by 65.2°, both consistent with that polarizer starting about 26° from its true
+          maximum, which had been set by eye. Between crossed polarizers the peaks reached only
+          about 45% of the predicted I₀/4, because real polarizers absorb part of the light. The
+          by-eye extinction angle (56.5°) sits about 2σ below the fitted Brewster angle, since
+          the reflectance rises much more steeply above it than below.
+        </p>
+
+        <h2>Report</h2>
+        <p class="text-secondary">Four pages, in a two-column physics-journal format: theory, methods, results and uncertainty analysis.</p>
+        <ReportViewer id="polarization" title="Lab report" pdf="/docs/polarization-of-light/lab-report.pdf" size="0.9 MB" />
+
+        <h2>Tools</h2>
+        <ul class="chips">
+          {['Polarization optics', 'Malus’s law', 'Fresnel equations', 'Curve fitting', 'Uncertainty analysis', 'LabJack data acquisition'].map((t) => <li><span class="chip">{t}</span></li>)}
+        </ul>
+      </div>
+
+      <div class="page-foot">
+        <a href="/#projects" class="btn btn--outline">← All projects</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -53,7 +53,7 @@ src/
     cv.astro                   download page for resume / full CV
     404.astro
     projects/*.astro           detail pages: bat-wing-fsi, robotic-arm, i-beam, geothermal, otv,
-                               phone-stand, truss
+                               phone-stand, truss, polarization-of-light (PHYS375 lab report)
   styles/global.css            design tokens + all component styles
 public/
   cv/*.pdf                     resume.pdf, cv-full.pdf (placeholders), bat-flight-presentation.pdf
@@ -67,7 +67,7 @@ tools/process-media.mjs        the pipeline from media/ to public/
 ## Media pipeline
 
 `node tools/process-media.mjs` processes everything; pass a job name (`about`, `research`,
-`researchdeck`, `prosthetics`, `otv`, `ibeam`, `geothermal`, `truss`, `arm`, `stand`, `site`) to
+`researchdeck`, `prosthetics`, `otv`, `ibeam`, `geothermal`, `polarization`, `truss`, `arm`, `stand`, `site`) to
 redo one, or `scan` to rebuild `src/data/media.json` from `public/` without re-encoding.
 - Images → WebP q82, sized for their slot, metadata stripped. CAD renders/plots are trimmed and
   padded onto a white 4:3 sheet so carousels line up.

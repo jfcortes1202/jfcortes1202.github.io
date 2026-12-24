@@ -615,6 +615,28 @@
    "page": 28
   }
  ],
+ "@report-polarization": [
+  {
+   "key": "/media/reports/polarization/p01.webp",
+   "thumb": "/media/reports/polarization/p01-thumb.webp",
+   "page": 1
+  },
+  {
+   "key": "/media/reports/polarization/p02.webp",
+   "thumb": "/media/reports/polarization/p02-thumb.webp",
+   "page": 2
+  },
+  {
+   "key": "/media/reports/polarization/p03.webp",
+   "thumb": "/media/reports/polarization/p03-thumb.webp",
+   "page": 3
+  },
+  {
+   "key": "/media/reports/polarization/p04.webp",
+   "thumb": "/media/reports/polarization/p04-thumb.webp",
+   "page": 4
+  }
+ ],
  "@report-research-deck": [
   {
    "key": "/media/reports/research-deck/p01.webp",
@@ -775,6 +797,7 @@
  "/docs/geothermal/final-report.pdf": {},
  "/docs/i-beam/final-design-report.pdf": {},
  "/docs/otv/final-design-briefs.pdf": {},
+ "/docs/polarization-of-light/lab-report.pdf": {},
  "/docs/truss/truss-analysis.pdf": {},
  "/media/about/headshot.webp": {
   "w": 400,
@@ -1211,6 +1234,38 @@
  "/media/phone-stand/with-phone-portrait.webp": {
   "w": 721,
   "h": 960
+ },
+ "/media/polarization/brewster-fit.webp": {
+  "w": 1200,
+  "h": 900
+ },
+ "/media/polarization/brewster-setup.webp": {
+  "w": 1200,
+  "h": 900
+ },
+ "/media/polarization/calibration-scan.webp": {
+  "w": 1200,
+  "h": 900
+ },
+ "/media/polarization/corn-syrup-fit.webp": {
+  "w": 1200,
+  "h": 900
+ },
+ "/media/polarization/corn-syrup-scans.webp": {
+  "w": 1200,
+  "h": 900
+ },
+ "/media/polarization/three-polarizers.webp": {
+  "w": 1200,
+  "h": 900
+ },
+ "/media/polarization/transmission-setup.webp": {
+  "w": 1200,
+  "h": 900
+ },
+ "/media/polarization/two-polarizers.webp": {
+  "w": 1200,
+  "h": 900
  },
  "/media/prosthetics/hand-test.mp4": {
   "w": 720,
@@ -1843,6 +1898,38 @@
   "h": 155
  },
  "/media/reports/otv/p28.webp": {
+  "w": 1100,
+  "h": 1424
+ },
+ "/media/reports/polarization/p01-thumb.webp": {
+  "w": 120,
+  "h": 155
+ },
+ "/media/reports/polarization/p01.webp": {
+  "w": 1100,
+  "h": 1424
+ },
+ "/media/reports/polarization/p02-thumb.webp": {
+  "w": 120,
+  "h": 155
+ },
+ "/media/reports/polarization/p02.webp": {
+  "w": 1100,
+  "h": 1424
+ },
+ "/media/reports/polarization/p03-thumb.webp": {
+  "w": 120,
+  "h": 155
+ },
+ "/media/reports/polarization/p03.webp": {
+  "w": 1100,
+  "h": 1424
+ },
+ "/media/reports/polarization/p04-thumb.webp": {
+  "w": 120,
+  "h": 155
+ },
+ "/media/reports/polarization/p04.webp": {
   "w": 1100,
   "h": 1424
  },
