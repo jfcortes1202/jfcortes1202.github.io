@@ -9,6 +9,7 @@ const projects = [
   {
     title: 'Articulated Robotic Arm',
     slug: 'robotic-arm',
+    category: 'engineering',
     course: 'ENME272 · Computer Aided Design · Team of 3',
     description:
       'Modeled a 26-part alloy-steel robotic arm in SolidWorks: base and gripper sub-assemblies, full drawings and BOM, a motion study, and static FEA on the support.',
@@ -20,6 +21,7 @@ const projects = [
   {
     title: 'Wooden I-Beam Optimization',
     slug: 'i-beam',
+    category: 'engineering',
     course: 'ENES220 · Mechanics of Materials · Team of 6',
     description:
       'Derived stress and failure-load equations for an asymmetric pine I-beam, then worked with a Python optimizer to balance three failure modes within 20% of each other.',
@@ -31,6 +33,7 @@ const projects = [
   {
     title: 'Geothermal Heat Pump Design',
     slug: 'geothermal',
+    category: 'engineering',
     course: 'Thermodynamics · Team project',
     description:
       'Selected R-32 from five candidate refrigerants and modeled a year-round geothermal cycle in EES for a 12.3 kW load.',
@@ -42,6 +45,7 @@ const projects = [
   {
     title: 'Over-Terrain Vehicle',
     slug: 'otv',
+    category: 'engineering',
     course: 'ENES100 · Intro to Engineering Design · Team project',
     description:
       'Designed the magnetic-puck detection subsystem using Faraday induction, then pivoted to a Hall-effect sensor. Co-wired the Arduino electronics.',
@@ -53,6 +57,7 @@ const projects = [
   {
     title: '3D-Printed Phone Stand',
     slug: 'phone-stand',
+    category: 'engineering',
     course: 'ENME272 · Computer Aided Design · Individual',
     description:
       'Designed a lightweight PLA phone stand in SolidWorks, checked it with static FEA, and printed it.',
@@ -64,6 +69,7 @@ const projects = [
   {
     title: 'Howe Truss',
     slug: 'truss',
+    category: 'engineering',
     course: 'ENES102 · Team of 3',
     description:
       'Analyzed a white-oak Howe truss by hand for yielding, buckling, and gusset shear, drew it in SolidWorks, then built and load-tested it.',
@@ -72,7 +78,33 @@ const projects = [
     alt: 'The finished wooden Howe truss with labeled joints, lying flat before testing',
     fit: 'cover',
   },
+  {
+    // Physics lab report: no detail page; the tile opens the PDF in a new tab.
+    title: 'The Polarization of Light',
+    category: 'physics',
+    course: 'PHYS 375 lab report · Fall 2026',
+    description:
+      'Formal report from Experimental Physics III. Using a diode laser, a motorized polarizer and a photodiode, I calibrated the polarizer against the physics itself, measured how linearly polarized the laser is, the optical rotation of corn syrup, and the Brewster angle of glass.',
+    results: [
+      'Motorized polarizer calibrated to 10,175 ± 10 steps per rotation',
+      'Laser 98.8% linearly polarized',
+      'Corn syrup rotation 13.1 ± 0.3° per vial',
+      'Glass refractive index n = 1.66 ± 0.08 from a Fresnel fit (Brewster angle 59.0 ± 1.3°)',
+    ],
+    shows:
+      'Calibrating an instrument against the physics instead of trusting its nominal specs, fitting a model with an uncertainty analysis, and reporting where the data disagreed with the expected result.',
+    href: '/reports/phys375-polarization-of-light.pdf',
+    linkLabel: 'Read the report (PDF)',
+    image: '/media/reports/phys375-polarization-of-light.webp',
+    alt: 'First page of the lab report “The Polarization of Light”, showing the title and abstract',
+    fit: 'contain',
+  },
 ];
+
+// Category of each tile drives its tag, accent colour and legend entry.
+const categories = { engineering: 'Engineering', physics: 'Physics' } as const;
+// `base` from astro.config (currently '/'), so asset links survive a base change.
+const withBase = (path: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + path;
 
 const skills = [
   { title: 'Simulation & Numerical Methods', items: ['Firedrake & PETSc (FEM)', 'Fluid-structure interaction', 'Gmsh · VisIt · EES', 'Krylov methods / GMRES / AMG'] },
@@ -88,8 +120,8 @@ const languages = [
   { name: 'German', level: 'Intermediate · B1, Goethe-Institut' },
 ];
 
-const completed = ['Multivariable Calculus', 'Linear Algebra', 'Diff Eq I–II (Honors)', 'Mechanics I–II', 'Thermodynamics', 'Intro to CAD', 'Computational Fundamentals', 'E&M I–II', 'Modern Physics', 'Quantum Physics I', 'Experimental Physics I', 'Technical Writing'];
-const inProgress = ['Dynamics', 'Classical Mechanics', 'Quantum Physics II', 'Electronics & Instrumentation I', 'Experimental Physics III', 'Statistical Methods'];
+const completed = ['Multivariable Calculus', 'Linear Algebra', 'Diff Eq I–II (Honors)', 'Mechanics I–II', 'Dynamics', 'Thermodynamics', 'Intro to CAD', 'Computational Fundamentals', 'Electronics & Instrumentation I', 'Statistical Methods', 'E&M I–II', 'Modern Physics', 'Quantum Physics I–II', 'Classical Mechanics', 'Experimental Physics I', 'Experimental Physics III', 'Technical Writing'];
+const inProgress = ['Fluid Mechanics', 'Intro to Materials Engineering', 'Electronics & Instrumentation II', 'Vibration, Controls & Optimization I', 'Product Engineering & Manufacturing', 'Technology & Consequences (Engineering Ethics)'];
 
 const awards = [
   { name: 'Professor William M. MacDonald Physics Endowed Scholarship', note: '' },
@@ -108,7 +140,8 @@ const awards = [
         <p class="hero__eyebrow">Mechanical Engineering · Physics</p>
         <h1 class="hero__name" id="hero-name">Juan Cortés</h1>
         <p class="hero__tagline">
-          Undergraduate researcher in computational fluid dynamics and mechanical design.
+          Undergraduate with research experience in computational fluid dynamics and hands-on
+          mechanical design.
           Double-majoring at the University of Maryland. Interested in aerospace, defense,
           automotive, and energy systems.
         </p>
@@ -142,11 +175,11 @@ const awards = [
           <h2 id="about-title" class="section-title">A little about me</h2>
           <p>
             I'm a junior at the University of Maryland, College Park, double-majoring in
-            Mechanical Engineering and Physics. This past summer I joined the University of
-            Tennessee Space Institute as a research intern, working on computational
-            fluid-structure interaction simulations of bat flight, and I'm continuing that
-            work remotely from Maryland during the semester. It combines CFD and applied
-            mathematics with a biological question I find hard to put down.
+            Mechanical Engineering and Physics. From June to December 2026 I was a
+            research intern at the University of Tennessee Space Institute, working on
+            computational fluid-structure interaction simulations of bat flight. The work
+            combined CFD and applied mathematics with a biological question I found hard to
+            put down.
           </p>
           <p>
             On campus I co-lead the mechanical subteam of UMD's Accessible Prosthetics
@@ -177,7 +210,7 @@ const awards = [
         <div class="research__main">
           <p class="research__kicker">Primary research · University of Tennessee Space Institute</p>
           <h2 id="research-title" class="research__title">Computational FSI simulation of bat flight</h2>
-          <p class="meta">Advisor: Dr. Esteban Cisneros-Garibay · UTSI · June 2026 – present</p>
+          <p class="meta">Advisor: Dr. Esteban Cisneros-Garibay · UTSI · June 2026 – December 2026</p>
           <p>
             Bats are the only mammals capable of powered flight, and their wings are thin
             membranes that tear and perforate easily, from injuries or from disease. Damaged
@@ -185,7 +218,7 @@ const awards = [
             flying with them.
           </p>
           <p>
-            This work simulates not only how perforations degrade aerodynamic performance,
+            This work simulated not only how perforations degrade aerodynamic performance,
             but how a bat's preferred motion patterns can reduce or mitigate that damage for
             more effective flight. Understanding that adaptation could inform resilient,
             bio-inspired flight systems.
@@ -202,12 +235,6 @@ const awards = [
             <li>Integrated an energy-expenditure model</li>
             <li>Extracted the wing boundary from a bat photograph for anatomically faithful meshes</li>
           </ul>
-
-          <h3>Current work</h3>
-          <p class="text-secondary">
-            Implementing the elastic side of two-way FSI coupling and validating the approach.
-          </p>
-
           <div class="research__actions">
             <a href="/projects/bat-wing-fsi" class="btn btn--primary">View full project detail →</a>
             <a href="/cv/bat-flight-presentation.pdf" class="btn btn--outline" download>Download slides (PDF)</a>
@@ -237,7 +264,7 @@ const awards = [
     <div class="container">
       <div class="divider"><span class="divider__tick">03 / Experience</span></div>
       <h2 id="experience-title" class="section-title">Research, leadership &amp; teaching</h2>
-      <p class="section-intro text-secondary">What I'm working on now, and where.</p>
+      <p class="section-intro text-secondary">Where I've worked, and what I'm working on now.</p>
 
       <div class="timeline">
         <div class="timeline__track" aria-hidden="true"></div>
@@ -248,9 +275,9 @@ const awards = [
             <h3>Research Intern</h3>
             <span class="role-tag role-tag--research">research</span>
           </div>
-          <p class="meta">University of Tennessee Space Institute · June 2026 – Present · Remote</p>
+          <p class="meta">University of Tennessee Space Institute · June 2026 – December 2026 · Remote</p>
           <p>
-            Working under Dr. Esteban Cisneros-Garibay on computational FSI simulation of bat
+            Worked under Dr. Esteban Cisneros-Garibay on computational FSI simulation of bat
             flight. Extended an existing FSI codebase, progressing from 2D flow
             models to full 3D flapping bat-wing simulations with membrane perforations.
           </p>
@@ -303,26 +330,51 @@ const awards = [
   <section class="section" id="projects" aria-labelledby="projects-title">
     <div class="container--wide">
       <div class="divider"><span class="divider__tick">04 / Projects</span></div>
-      <h2 id="projects-title" class="section-title">Engineering work</h2>
-      <p class="section-intro text-secondary">
-        Course and team projects in CAD, structural analysis, thermodynamics, and embedded systems.
+      <h2 id="projects-title" class="section-title">
+        <span class="cat-word cat--physics">Physics</span> &amp; <span class="cat-word cat--engineering">Engineering</span> Work
+      </h2>
+      <p class="section-intro section-intro--legend text-secondary">
+        Course and team projects in CAD, structural analysis, thermodynamics, and embedded systems,
+        plus experimental physics.
       </p>
+      <ul class="cat-legend" aria-label="Card categories">
+        {Object.entries(categories).map(([key, name]) => (
+          <li><span class={`cat-tag cat--${key}`}>{name}</span></li>
+        ))}
+      </ul>
       <div class="project-grid" data-reveal-group>
         {projects.map((p) => (
-          <a href={`/projects/${p.slug}`} class="project-tile">
+          <a
+            href={p.href ? withBase(p.href) : `/projects/${p.slug}`}
+            class:list={['project-tile', `cat--${p.category}`, { 'project-tile--wide': p.results }]}
+            {...(p.href ? { target: '_blank', rel: 'noopener' } : {})}
+          >
             <div class:list={['project-tile__media', { 'project-tile__media--contain': p.fit === 'contain' }]}>
-              <img src={p.image} alt={p.alt} width="800" height="600" loading="lazy" decoding="async" />
+              <img src={withBase(p.image)} alt={p.alt} width={p.results ? 900 : 800} height={p.results ? 1165 : 600} loading="lazy" decoding="async" />
             </div>
-            <p class="project-tile__course">{p.course}</p>
-            <h3>{p.title}</h3>
-            <p>{p.description}</p>
-            <p class="project-tile__result">Result: {p.outcome}</p>
-            <span class="project-tile__link">Project details →</span>
+            <div class="project-tile__body">
+              <p class="project-tile__course"><span class="cat-tag">{categories[p.category]}</span> {p.course}</p>
+              <h3>{p.title}</h3>
+              <p>{p.description}</p>
+              {p.results ? (
+                <>
+                  <ul class="chips project-tile__results" aria-label="Results">
+                    {p.results.map((r) => <li><span class="chip">{r}</span></li>)}
+                  </ul>
+                  <p class="project-tile__shows"><strong>What it shows:</strong> {p.shows}</p>
+                </>
+              ) : (
+                <p class="project-tile__result">Result: {p.outcome}</p>
+              )}
+              <span class="project-tile__link">
+                {p.linkLabel ?? 'Project details'} <span aria-hidden="true">{p.href ? '↗' : '→'}</span>
+              </span>
+            </div>
           </a>
         ))}
       </div>
-      <a href="/projects/cad-coursework" class="more-cad" data-reveal>
-        <span class="more-cad__title">More CAD: ENME272 coursework</span>
+      <a href="/projects/cad-coursework" class="more-cad cat--engineering" data-reveal>
+        <span class="more-cad__title"><span class="cat-tag">Engineering</span> More CAD: ENME272 coursework</span>
         <span class="more-cad__body">37 parts and assemblies, 38 engineering drawings, and FEA studies in SolidWorks.</span>
         <span class="more-cad__link">View coursework →</span>
       </a>

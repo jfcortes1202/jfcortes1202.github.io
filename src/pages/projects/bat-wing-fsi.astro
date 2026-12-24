@@ -30,7 +30,7 @@ const gallery = [
     facts={[
       { k: 'Role', v: 'Research intern — extended an existing FSI codebase' },
       { k: 'Advisor', v: 'Dr. Esteban Cisneros-Garibay, UTSI' },
-      { k: 'Duration', v: 'June 2026 – present (remote during the semester)' },
+      { k: 'Duration', v: 'June 2026 – December 2026 (remote during the fall semester)' },
       { k: 'Stack', v: 'Firedrake, PETSc, Python, Gmsh, VisIt, Slurm/HPC, Git' },
     ]}
   />
@@ -81,7 +81,7 @@ const gallery = [
         <h2>Methods</h2>
         <h3>From 2D to 3D</h3>
         <p>
-          The framework uses the finite element method through Firedrake, built on PETSc.
+          The framework used the finite element method through Firedrake, built on PETSc.
           Early work used a 2D flow field coupled with a 1D elastic filament to understand the
           coupling mechanics; from there the model was extended to 3D flapping bat-wing
           geometries with membrane perforations.
@@ -89,7 +89,7 @@ const gallery = [
 
         <h3>Mesh generation</h3>
         <p>
-          Wing geometries are meshed in Gmsh. To make the models anatomically faithful, I
+          Wing geometries were meshed in Gmsh. To make the models anatomically faithful, I
           extracted the wing-boundary coordinates directly from a bat photograph and used
           them to construct the computational mesh.
         </p>
@@ -97,7 +97,7 @@ const gallery = [
 
         <h3>Numerics</h3>
         <p>
-          Linear systems are solved with Krylov subspace methods (GMRES) and preconditioning,
+          Linear systems were solved with Krylov subspace methods (GMRES) and preconditioning,
           including algebraic multigrid where appropriate. Along the way I fixed a one-sided
           traction integral to a two-sided formulation for correct force coupling, added a
           Gaussian envelope to suppress non-physical oscillations at the wing tip, and
@@ -107,14 +107,7 @@ const gallery = [
         <h3>Energy expenditure</h3>
         <p>
           Beyond the fluid-structure coupling, I integrated an energy-expenditure model so
-          that the cost of flight can be compared across wing conditions and motion patterns.
-        </p>
-      </div>
-
-      <div data-reveal>
-        <h2>Current work</h2>
-        <p>
-          Implementing the elastic side of two-way FSI coupling and validating the approach.
+          that the cost of flight could be compared across wing conditions and motion patterns.
         </p>
       </div>
     </div>
