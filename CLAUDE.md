@@ -1,7 +1,7 @@
 # Juan Cortés — Portfolio Site
 
 Personal portfolio for Juan Cortés: junior at the University of Maryland, College Park,
-double-majoring in Mechanical Engineering and Physics. Undergraduate research intern at the
+double-majoring in Mechanical Engineering and Physics. Former undergraduate research intern (June–December 2026) at the
 University of Tennessee Space Institute (computational FSI of bat flight), co-lead of the
 mechanical subteam of UMD's Accessible Prosthetics Initiative, STEM tutor.
 
